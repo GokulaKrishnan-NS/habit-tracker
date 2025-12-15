@@ -8,18 +8,38 @@ function HabitForm({ initialData = null, onSubmit, onCancel, submitLabel = "Save
   const [frequency, setFrequency] = useState(initialData?.freq?.mode || "Daily");
   const [selectedDays, setSelectedDays] = useState(initialData?.freq?.days || []);
 
+  const [errors, setErrors] = useState({});
+
   // Update state when initialData changes (for modal reopening)
   useEffect(() => {
     if (initialData) {
       setHabitName(initialData.title);
       setStartDate(initialData.freq.startDate);
-      setFrequency(initialData.freq.mode); // Make sure case matches (Daily vs daily) - we'll handle normalization
+      setFrequency(initialData.freq.mode);
       setSelectedDays(initialData.freq.days || []);
     }
   }, [initialData]);
 
-  // Normalization for frequency case if needed, but existing code seems to use "Daily" (Title Case) in UI and object.
-  // Let's stick to what AddHabit used: "Daily", "Weekly", "Custom".
+  const validate = () => {
+    const newErrors = {};
+
+    if (!habitName.trim()) {
+      newErrors.habitName = "Habit Name is required";
+    }
+
+    if (!startDate) {
+      newErrors.startDate = "Start Date is required";
+    }
+
+    if (frequency === "Weekly" || frequency === "Custom") {
+      if (selectedDays.length === 0) {
+        newErrors.days = "Please select at least one day";
+      }
+    }
+
+    setErrors(newErrors);
+    return Object.keys(newErrors).length === 0;
+  };
 
   // --- Helpers from AddHabit ---
   const getDaysInMonth = (year, month) => new Date(year, month + 1, 0).getDate();
@@ -54,12 +74,6 @@ function HabitForm({ initialData = null, onSubmit, onCancel, submitLabel = "Save
       const isToday = sameYMD(date, today);
       const isBeforeStart = diff < 0;
       const isAfterStart = diff > 0;
-
-      // Logic to determine if a day is a "Habit Day" based on frequency
-      // Note: frequency values in state are Title Case ("Daily"), but backend/logic might expect lowercase or specific integers.
-      // AddHabit used Title Case strings for `frequency` state.
-      // `date.getDay()` returns 0 (Sun) - 6 (Sat).
-      // `selectedDays` logic in AddHabit stored integers 0-6.
 
       const isHabitDay =
         diff >= 0 &&
@@ -112,14 +126,18 @@ function HabitForm({ initialData = null, onSubmit, onCancel, submitLabel = "Save
         prev.includes(dayIndex) ? prev.filter((d) => d !== dayIndex) : [...prev, dayIndex]
       );
     }
+    // Clear days error when user selects a day
+    if (errors.days) {
+      setErrors(prev => ({ ...prev, days: null }));
+    }
   };
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    if (!habitName.trim()) {
-      toast.error("Please enter a habit name!");
+    if (!validate()) {
       return;
     }
+
     // Prepare data object
     const habitData = {
       title: habitName,
@@ -139,14 +157,22 @@ function HabitForm({ initialData = null, onSubmit, onCancel, submitLabel = "Save
         <Input
           label="Habit Name"
           value={habitName}
-          onChange={(e) => setHabitName(e.target.value)}
+          onChange={(e) => {
+            setHabitName(e.target.value);
+            if (errors.habitName) setErrors(prev => ({ ...prev, habitName: null }));
+          }}
           placeholder="Morning Run"
+          error={errors.habitName}
         />
         <Input
           label="Start Date"
           type="date"
           value={startDate}
-          onChange={(e) => setStartDate(e.target.value)}
+          onChange={(e) => {
+            setStartDate(e.target.value);
+            if (errors.startDate) setErrors(prev => ({ ...prev, startDate: null }));
+          }}
+          error={errors.startDate}
         />
         <div>
           <label className="block text-lg sm:text-xl font-semibold text-sky-600 dark:text-sky-200 mb-2 text-left tracking-wide">Frequency</label>
@@ -155,6 +181,7 @@ function HabitForm({ initialData = null, onSubmit, onCancel, submitLabel = "Save
             onChange={(e) => {
               setFrequency(e.target.value);
               setSelectedDays([]);
+              if (errors.days) setErrors(prev => ({ ...prev, days: null }));
             }}
             className="w-full p-3 rounded-xl bg-slate-100 dark:bg-slate-700 text-slate-900 dark:text-white border-2 border-slate-300 dark:border-sky-700 focus:outline-none focus:ring-2 focus:ring-sky-500 transition text-left shadow-sm dark:shadow-md"
           >
@@ -180,6 +207,9 @@ function HabitForm({ initialData = null, onSubmit, onCancel, submitLabel = "Save
                 </button>
               ))}
             </div>
+            {errors.days && (
+              <p className="mt-1 text-sm text-red-500 font-medium animate-pulse">{errors.days}</p>
+            )}
           </div>
         )}
 
