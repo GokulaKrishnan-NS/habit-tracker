@@ -1,8 +1,9 @@
 import React from 'react'
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import  {toast} from 'react-toastify';
+import { toast } from 'react-toastify';
 import { useOutletContext } from "react-router-dom";
+import Input from '../components/common/Input';
 
 export default function AddHabit() {
 
@@ -99,43 +100,43 @@ export default function AddHabit() {
   const monthName = monthNames[selectedMonth - 1];
 
   // Handle habit addition animation and navigation
-const handleAddHabit = () => {
-  if (!habitName.trim()) {
-    toast.error("Please enter a habit name!");
-    return;
-  }
+  const handleAddHabit = () => {
+    if (!habitName.trim()) {
+      toast.error("Please enter a habit name!");
+      return;
+    }
 
-  const newHabit = {
-    id: Date.now(), // unique id
-    title: habitName,
-    highestStreak: 0,
-    currentStreak: 0,
-    
-    freq: {
-      mode: frequency,
-      days: selectedDays,
-      n: selectedDays.length,
-      startDate,
-    },
-    progress: [],
-    
-    lastCompleted: null,
+    const newHabit = {
+      id: Date.now(), // unique id
+      title: habitName,
+      highestStreak: 0,
+      currentStreak: 0,
+
+      freq: {
+        mode: frequency,
+        days: selectedDays,
+        n: selectedDays.length,
+        startDate,
+      },
+      progress: [],
+
+      lastCompleted: null,
+    };
+
+    // assuming you're passing setHabits as a prop
+    setHabits((prev) => [...prev, newHabit]);
+
+    toast.success("Habit saved successfully!", {
+      position: "top-right",
+      autoClose: 2000,
+    });
+
+    setIsHabitAdded(true);
+    setTimeout(() => {
+      setIsHabitAdded(false);
+      navigate("/");
+    }, 1000);
   };
-
-  // assuming you're passing setHabits as a prop
-  setHabits((prev) => [...prev, newHabit]);
-
-  toast.success("Habit saved successfully!", {
-    position: "top-right",
-    autoClose: 2000,
-  });
-
-  setIsHabitAdded(true);
-  setTimeout(() => {
-    setIsHabitAdded(false);
-    navigate("/");
-  }, 1000);
-};
 
 
   // Handle day selection for Weekly and Custom frequency
@@ -157,25 +158,18 @@ const handleAddHabit = () => {
         <div className="flex flex-col sm:flex-row gap-10">
           {/* Left side form */}
           <div className="w-full sm:w-1/2 space-y-6">
-            <div>
-              <label className="block text-lg sm:text-xl font-semibold text-sky-200 mb-2 text-left tracking-wide">Habit Name</label>
-              <input
-                type="text"
-                value={habitName}
-                onChange={(e) => setHabitName(e.target.value)}
-                placeholder="Morning Run"
-                className="w-full p-3 rounded-xl bg-slate-700 text-white border-2 border-sky-700 focus:outline-none focus:ring-2 focus:ring-sky-500 transition text-left shadow-md"
-              />
-            </div>
-            <div>
-              <label className="block text-lg sm:text-xl font-semibold text-sky-200 mb-2 text-left tracking-wide">Start Date</label>
-              <input
-                type="date"
-                value={startDate}
-                onChange={(e) => setStartDate(e.target.value)}
-                className="w-full p-3 rounded-xl bg-slate-700 text-white border-2 border-sky-700 focus:outline-none focus:ring-2 focus:ring-sky-500 transition text-left shadow-md"
-              />
-            </div>
+            <Input
+              label="Habit Name"
+              value={habitName}
+              onChange={(e) => setHabitName(e.target.value)}
+              placeholder="Morning Run"
+            />
+            <Input
+              label="Start Date"
+              type="date"
+              value={startDate}
+              onChange={(e) => setStartDate(e.target.value)}
+            />
             <div>
               <label className="block text-lg sm:text-xl font-semibold text-sky-200 mb-2 text-left tracking-wide">Frequency</label>
               <select
