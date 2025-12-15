@@ -9,7 +9,8 @@ function HabitList({ habits, setHabits }) {
 
   const handleCheckbox = (habitId) => {
     const today = new Date();
-    markHabitComplete(habitId, today);
+    const updatedHabits = markHabitComplete(habits, habitId, today);
+    setHabits(updatedHabits);
   }
 
   const handleEditClick = (habit) => {

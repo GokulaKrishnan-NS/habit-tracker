@@ -10,6 +10,11 @@ function Header({ username }) {
       </h1>
       <div className="flex items-center gap-4">
         <ThemeToggle />
+        <Link to="/compare">
+          <button className="px-3 py-1.5 sm:px-4 sm:py-2 rounded-lg text-sky-600 dark:text-sky-300 font-medium text-sm sm:text-base hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors duration-200">
+            Compare
+          </button>
+        </Link>
         <Link to="/add">
           <button className="px-3 py-1.5 sm:px-5 sm:py-2 rounded-lg bg-sky-500 text-slate-900 font-medium text-sm sm:text-base shadow-sm hover:bg-sky-600 hover:shadow-md transition-colors duration-200">
             + Add Habit

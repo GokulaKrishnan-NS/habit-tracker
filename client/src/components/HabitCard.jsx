@@ -1,15 +1,20 @@
 import React from 'react';
+import { getYYYYMMDD } from '../utils/utils';
 
 function HabitCard({ habit, onToggle, onEdit }) {
+  const todayStr = getYYYYMMDD(new Date());
+  const isCompletedToday = habit.progress && habit.progress.includes(todayStr);
+
   return (
     <li
-      className="flex items-center justify-between bg-slate-50 dark:bg-slate-800 rounded-xl p-2 sm:p-3 hover:bg-slate-100 dark:hover:bg-sky-900/40 hover:scale-[1.01] transition-all duration-300 ease-out border border-slate-200 dark:border-transparent hover:border-sky-500/30"
+      className={`flex items-center justify-between bg-slate-50 dark:bg-slate-800 rounded-xl p-2 sm:p-3 hover:bg-slate-100 dark:hover:bg-sky-900/40 hover:scale-[1.01] transition-all duration-300 ease-out border border-slate-200 dark:border-transparent hover:border-sky-500/30 ${isCompletedToday ? 'border-l-4 border-l-green-500' : ''}`}
     >
       <div className="flex items-center space-x-2 sm:space-x-3 overflow-hidden">
         <input
           type="checkbox"
+          checked={isCompletedToday}
           onChange={() => onToggle(habit.id)}
-          className="w-4 h-4 sm:w-5 sm:h-5 accent-sky-500 rounded-md transition duration-200 shrink-0"
+          className="w-4 h-4 sm:w-5 sm:h-5 accent-sky-500 rounded-md transition duration-200 shrink-0 cursor-pointer"
         />
         <span className="text-base sm:text-lg font-medium truncate max-w-[150px] sm:max-w-xs">{habit.title}</span>
       </div>
