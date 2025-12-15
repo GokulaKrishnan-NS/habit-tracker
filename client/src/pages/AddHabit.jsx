@@ -151,8 +151,8 @@ export default function AddHabit() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-900 p-4 sm:p-6">
-      <div className="max-w-6xl mx-auto bg-slate-800 rounded-2xl p-6 sm:p-10 shadow-2xl border border-sky-800">
+    <div className="min-h-screen bg-slate-50 dark:bg-slate-900 p-4 sm:p-6 transition-colors duration-200">
+      <div className="max-w-6xl mx-auto bg-white dark:bg-slate-800 rounded-2xl p-6 sm:p-10 shadow-xl dark:shadow-2xl border border-slate-200 dark:border-sky-800 transition-colors duration-200">
         <h1 className="text-5xl sm:text-5xl font-extrabold text-sky-300 mb-6 text-center tracking-tight">Add New Habit</h1>
 
         <div className="flex flex-col sm:flex-row gap-10">
@@ -171,14 +171,14 @@ export default function AddHabit() {
               onChange={(e) => setStartDate(e.target.value)}
             />
             <div>
-              <label className="block text-lg sm:text-xl font-semibold text-sky-200 mb-2 text-left tracking-wide">Frequency</label>
+              <label className="block text-lg sm:text-xl font-semibold text-sky-600 dark:text-sky-200 mb-2 text-left tracking-wide">Frequency</label>
               <select
                 value={frequency}
                 onChange={(e) => {
                   setFrequency(e.target.value);
                   setSelectedDays([]);
                 }}
-                className="w-full p-3 rounded-xl bg-slate-700 text-white border-2 border-sky-700 focus:outline-none focus:ring-2 focus:ring-sky-500 transition text-left shadow-md"
+                className="w-full p-3 rounded-xl bg-slate-100 dark:bg-slate-700 text-slate-900 dark:text-white border-2 border-slate-300 dark:border-sky-700 focus:outline-none focus:ring-2 focus:ring-sky-500 transition text-left shadow-sm dark:shadow-md"
               >
                 <option value="Daily">Daily</option>
                 <option value="Weekly">Weekly</option>
@@ -187,7 +187,7 @@ export default function AddHabit() {
             </div>
             {(frequency === "Weekly" || frequency === "Custom") && (
               <div>
-                <label className="block text-lg sm:text-xl font-semibold text-sky-200 mb-2 text-left tracking-wide">
+                <label className="block text-lg sm:text-xl font-semibold text-sky-600 dark:text-sky-200 mb-2 text-left tracking-wide">
                   {frequency === "Weekly" ? "Select Day" : "Select Days"}
                 </label>
                 <div className="flex flex-wrap gap-2">
@@ -195,7 +195,7 @@ export default function AddHabit() {
                     <button
                       key={index}
                       onClick={() => handleDayToggle(index)}
-                      className={`px-3 py-1 rounded-lg border-2 ${selectedDays.includes(index) ? "bg-sky-500 text-white border-sky-700" : "bg-slate-700 text-white border-sky-700"} transition`}
+                      className={`px-3 py-1 rounded-lg border-2 ${selectedDays.includes(index) ? "bg-sky-500 text-white border-sky-600 dark:border-sky-700" : "bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-white border-slate-300 dark:border-sky-700"} transition`}
                     >
                       {day}
                     </button>
@@ -207,10 +207,10 @@ export default function AddHabit() {
 
           {/* Right side heatmap */}
           <div className="w-full sm:w-1/2 space-y-4">
-            <h2 className="text-3xl sm:text-3xl font-extrabold text-sky-300 mb-6 text-center tracking-tight">Your Journey</h2>
+            <h2 className="text-3xl sm:text-3xl font-extrabold text-sky-600 dark:text-sky-300 mb-6 text-center tracking-tight">Your Journey</h2>
             <div className="grid grid-cols-7 gap-1 sm:gap-2 text-center text-sm sm:text-base">
               {["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map((day) => (
-                <div key={day} className="text-sky-200 font-medium tracking-wide">{day}</div>
+                <div key={day} className="text-sky-600 dark:text-sky-200 font-medium tracking-wide">{day}</div>
               ))}
             </div>
             <div className="grid grid-cols-7 gap-1 sm:gap-2 text-center text-sm sm:text-base">
@@ -219,7 +219,7 @@ export default function AddHabit() {
                   key={day.day}
                   className={`w-7 h-7 sm:w-9 sm:h-9 flex items-center justify-center rounded-full border-2 transition-all duration-200 ${getDayClass(day)}`}
                 >
-                  <span className="text-white text-sm sm:text-base font-semibold">{day.day}</span>
+                  <span className={`text-sm sm:text-base font-semibold ${day.isStartDate || day.isHabitDay ? 'text-white' : 'text-slate-700 dark:text-white'}`}>{day.day}</span>
                 </div>
               ))}
             </div>
@@ -229,7 +229,7 @@ export default function AddHabit() {
         {/* Buttons */}
         <div className="mt-10 flex justify-center gap-6">
           <Link to="/">
-            <button className="px-6 py-2.5 rounded-xl bg-gray-600 text-white text-base sm:text-lg font-semibold hover:bg-gray-700 transition-colors duration-200 shadow-md tracking-wide">
+            <button className="px-6 py-2.5 rounded-xl bg-slate-300 dark:bg-gray-600 text-slate-800 dark:text-white text-base sm:text-lg font-semibold hover:bg-slate-400 dark:hover:bg-gray-700 transition-colors duration-200 shadow-md tracking-wide">
               Cancel
             </button>
           </Link>

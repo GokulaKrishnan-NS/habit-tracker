@@ -4,7 +4,7 @@ const Input = ({ label, value, onChange, placeholder, type = "text", className =
     return (
         <div className={className}>
             {label && (
-                <label className="block text-lg sm:text-xl font-semibold text-sky-200 mb-2 text-left tracking-wide">
+                <label className="block text-lg sm:text-xl font-semibold text-sky-600 dark:text-sky-200 mb-2 text-left tracking-wide">
                     {label}
                 </label>
             )}
@@ -13,7 +13,7 @@ const Input = ({ label, value, onChange, placeholder, type = "text", className =
                 value={value}
                 onChange={onChange}
                 placeholder={placeholder}
-                className="w-full p-3 rounded-xl bg-slate-700 text-white border-2 border-sky-700 focus:outline-none focus:ring-2 focus:ring-sky-500 transition text-left shadow-md"
+                className="w-full p-3 rounded-xl bg-slate-100 dark:bg-slate-700 text-slate-900 dark:text-white border-2 border-slate-300 dark:border-sky-700 focus:outline-none focus:ring-2 focus:ring-sky-500 transition text-left shadow-sm dark:shadow-md placeholder-slate-400 dark:placeholder-slate-500"
             />
         </div>
     );
